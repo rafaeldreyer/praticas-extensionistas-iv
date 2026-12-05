@@ -1,6 +1,6 @@
 # Controle de Frota
 
-Documentação de análise e modelagem para um sistema web de controle de saída e retorno de veículos corporativos, desenvolvido em PHP e MySQL.
+Sistema web de controle de saída e retorno de veículos corporativos, desenvolvido em PHP e MySQL.
 
 ## Objetivo
 
@@ -23,6 +23,10 @@ Controlar a utilização de carros, caminhões e motocicletas. Antes de liberar 
 6. Ao abrir uma saída, o veículo fica `EM_USO`; ao encerrá-la, volta a `DISPONIVEL`.
 7. Veículos em `MANUTENCAO` ou `INATIVO` não podem ser liberados.
 8. Somente Administradores alteram cadastros estruturais e acessos; Administradores e Porteiros realizam o registro operacional das saídas.
+
+## API
+
+A API da portaria registra saídas e retornos e fornece consultas para a aplicação web. Consulte o [guia da API](docs/API.md) para configurar o MySQL, executar o PHP localmente e testar o fluxo.
 
 ## Artefatos
 
