@@ -1,0 +1,9 @@
+**
+!api/
+!api/public/
+!api/public/**
+!api/src/
+!api/src/**
+!infra/
+!infra/Dockerfile
+!infra/apache.conf
