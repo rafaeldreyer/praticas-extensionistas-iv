@@ -1,9 +1,17 @@
 **
+!Dockerfile
 !api/
 !api/public/
 !api/public/**
 !api/src/
 !api/src/**
+!database/
+!database/schema.sql
 !infra/
 !infra/Dockerfile
+!infra/Dockerfile.mysql
 !infra/apache.conf
+!infra/apache-railway.conf
+!infra/permissoes.sql
+!web/
+!web/**
