@@ -6,6 +6,8 @@ O projeto tem dois serviços no mesmo ambiente. O serviço `app` usa Apache e PH
 
 O serviço `banco` usa MySQL 8.4, com volume persistente em `/var/lib/mysql`. Ele recebe conexões da aplicação pela rede privada do Railway. Somente o serviço `app` recebe um domínio público. No primeiro uso do volume, a imagem `infra/Dockerfile.mysql` importa `database/schema.sql` e usa `infra/permissoes.sql` para limitar os acessos da conta da aplicação.
 
+A aplicação está disponível em [Controle de Frota](https://app-production-c8dc3eed.up.railway.app). O login, o registro de saída e o retorno foram verificados no ambiente hospedado com dados fictícios.
+
 ## Implantação
 
 1. Crie um projeto no Railway com dois serviços, `banco` e `app`, usando o conteúdo deste repositório como fonte. Para `banco`, configure `RAILWAY_DOCKERFILE_PATH=infra/Dockerfile.mysql` e conecte o volume em `/var/lib/mysql` antes da primeira implantação. Para `app`, use o `Dockerfile` da raiz. É possível conectar o GitHub ou enviar o código com `railway up --service NOME_DO_SERVIÇO` a partir da raiz do repositório.
