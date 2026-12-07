@@ -2,11 +2,11 @@
 
 ## Configuração no Railway
 
-O projeto tem dois serviços no mesmo ambiente. O serviço `app` usa Apache e PHP 8.3 com a extensão PDO MySQL. O Apache entrega os arquivos da interface e direciona as rotas `/api` ao PHP. Assim, a interface e a API funcionam no mesmo endereço HTTPS e compartilham a sessão. O Railway fornece o domínio e o certificado do serviço público.
+O projeto tem dois serviços no mesmo ambiente. O serviço `app` usa Apache e PHP 8.3 com a extensão PDO MySQL. O Dockerfile compila a versão mobile com Node.js e Vite e copia o resultado para o Apache. O Apache entrega a interface web na raiz, o PWA em `/mobile/` e direciona as rotas `/api` ao PHP. Assim, a interface e a API funcionam no mesmo endereço HTTPS e compartilham a sessão. O Railway fornece o domínio e o certificado do serviço público.
 
 O serviço `banco` usa MySQL 8.4, com volume persistente em `/var/lib/mysql`. Ele recebe conexões da aplicação pela rede privada do Railway. Somente o serviço `app` recebe um domínio público. No primeiro uso do volume, a imagem `infra/Dockerfile.mysql` importa `database/schema.sql` e usa `infra/permissoes.sql` para limitar os acessos da conta da aplicação.
 
-A aplicação está disponível em [Controle de Frota](https://app-production-c8dc3eed.up.railway.app). O login, o registro de saída e o retorno foram verificados no ambiente hospedado com dados fictícios.
+A aplicação está disponível em [Controle de Frota](https://app-production-c8dc3eed.up.railway.app). A [versão mobile instalável](https://app-production-c8dc3eed.up.railway.app/mobile/) usa a mesma API e sessão da interface web.
 
 ## Implantação
 

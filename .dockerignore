@@ -15,3 +15,13 @@
 !infra/permissoes.sql
 !web/
 !web/**
+!mobile/
+!mobile/package.json
+!mobile/package-lock.json
+!mobile/index.html
+!mobile/tsconfig.json
+!mobile/vite.config.ts
+!mobile/public/
+!mobile/public/**
+!mobile/src/
+!mobile/src/**
