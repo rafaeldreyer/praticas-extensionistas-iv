@@ -1,0 +1,66 @@
+services:
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?Informe SITE_ADDRESS no arquivo .env}
+    volumes:
+      - ./infra/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./web:/srv/web:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile
+    restart: unless-stopped
+    environment:
+      DB_DSN: mysql:host=db;dbname=controle_frota;charset=utf8mb4
+      DB_USER: frota_api
+      DB_PASSWORD: ${MYSQL_PASSWORD:?Informe MYSQL_PASSWORD no arquivo .env}
+      SESSION_COOKIE_SECURE: "1"
+      APP_TIMEZONE: America/Sao_Paulo
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - default
+      - banco
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: controle_frota
+      MYSQL_USER: frota_api
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Informe MYSQL_PASSWORD no arquivo .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Informe MYSQL_ROOT_PASSWORD no arquivo .env}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-estrutura.sql:ro
+      - ./infra/permissoes.sql:/docker-entrypoint-initdb.d/02-permissoes.sql:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql --protocol=TCP -h 127.0.0.1 -u "$$MYSQL_USER" "$$MYSQL_DATABASE" -e "SELECT 1 FROM usuario LIMIT 0"'
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    networks:
+      - banco
+
+networks:
+  banco:
+    internal: true
+
+volumes:
+  mysql_data:
+  caddy_data:
+  caddy_config:

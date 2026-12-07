@@ -5,3 +5,6 @@ tmp/
 .DS_Store
 .idea/
 .vscode/
+
+# Credenciais locais da implantação
+.env

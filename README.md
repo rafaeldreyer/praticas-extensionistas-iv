@@ -28,6 +28,10 @@ Controlar a utilização de carros, caminhões e motocicletas. Antes de liberar 
 
 A API da portaria registra saídas e retornos e fornece consultas para a aplicação web. Consulte o [guia da API](docs/API.md) para configurar o MySQL, executar o PHP localmente e testar o fluxo.
 
+## Interface web e infraestrutura
+
+A interface em `web/` se adapta a celulares, tablets e computadores. O [guia de infraestrutura](docs/INFRAESTRUTURA.md) descreve o ambiente, a rede, o HTTPS e a implantação com Docker Compose.
+
 ## Artefatos
 
 | Arquivo | Conteúdo |
